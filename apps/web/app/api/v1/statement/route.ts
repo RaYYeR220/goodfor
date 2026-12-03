@@ -1,4 +1,4 @@
-import { readStanding, readStatement } from "@goodfor/issuer";
+import { agentsOf, readStanding, readStatement } from "@goodfor/issuer";
 import { issuer } from "@/lib/issuer";
 import { CORS_PREFLIGHT, agentParam, json } from "@/lib/http";
 
@@ -12,7 +12,9 @@ export async function GET(req: Request) {
   const cfg = issuer();
   const line = await readStanding(cfg, agent);
   if (line.nullifier === "0") return json({ ok: false, code: line.reason, line }, 404);
-  return json({ ok: true, line, statement: await readStatement(cfg, BigInt(line.nullifier)) });
+  const n = BigInt(line.nullifier);
+  const [statement, agents] = await Promise.all([readStatement(cfg, n), agentsOf(cfg, n).catch(() => [])]);
+  return json({ ok: true, line, agents, statement });
 }
 
 export const OPTIONS = CORS_PREFLIGHT;
