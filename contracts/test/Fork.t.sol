@@ -46,7 +46,7 @@ contract ForkTest is Test {
             // a real draw against the live registry
             vm.prank(issuer);
             uint256 drawId = bureau.draw(
-                a, makeAddr("seller"), USDT, 10_000, keccak256(abi.encode(id)), uint64(block.timestamp + 60), bytes32(id)
+                a, makeAddr("seller"), USDT, 10_000, keccak256(abi.encode(id)), uint64(block.timestamp + 60), bytes32(id), "GET example.com/"
             );
             assertEq(bureau.getDraw(drawId).nullifier, s.nullifier);
         }

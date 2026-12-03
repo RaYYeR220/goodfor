@@ -103,7 +103,8 @@ contract GoodforBureau {
         address asset,
         uint128 amount,
         bytes32 nonce,
-        bytes32 ref
+        bytes32 ref,
+        string memo
     );
     event Voided(uint256 indexed drawId, uint256 indexed nullifier, uint128 amount);
     event Settled(uint256 indexed nullifier, address indexed from, address asset, uint256 value, bytes32 nonce, bool onTime);
@@ -132,6 +133,7 @@ contract GoodforBureau {
     error NotYourLine();
     error NoLine();
     error NotDue();
+    error MemoTooLong();
 
     modifier onlyIssuer() {
         if (msg.sender != issuer) revert NotIssuer();
@@ -164,6 +166,7 @@ contract GoodforBureau {
     ///         x402 payment from the float. Reverts are the refusals.
     /// @param nonce The EIP-3009 nonce of the float's authorization to the seller.
     /// @param ref   keccak256 of the agent's signed request; a request can be credited once.
+    /// @param memo  What was bought ("POST host/path"), so a statement can be rebuilt from logs alone.
     function draw(
         address agent,
         address seller,
@@ -171,8 +174,10 @@ contract GoodforBureau {
         uint128 amount,
         bytes32 nonce,
         uint64 validBefore,
-        bytes32 ref
+        bytes32 ref,
+        string calldata memo
     ) external onlyIssuer returns (uint256 drawId) {
+        if (bytes(memo).length > 160) revert MemoTooLong();
         if (refUsed[ref]) revert RefUsed();
         if (asset != usdt && asset != usdc) revert UnknownAsset();
         if (amount == 0 || amount > DRAW_CAP) revert OverDrawCap();
@@ -217,7 +222,7 @@ contract GoodforBureau {
         );
         drawId = _draws.length;
         _drawsOf[s.nullifier].push(drawId);
-        emit Drawn(drawId, s.nullifier, s.agentId, agent, seller, asset, amount, nonce, ref);
+        emit Drawn(drawId, s.nullifier, s.agentId, agent, seller, asset, amount, nonce, ref, memo);
     }
 
     function issuerFreeze(uint256 nullifier, bool on) external onlyIssuer {

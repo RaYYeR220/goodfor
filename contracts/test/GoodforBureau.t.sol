@@ -66,7 +66,8 @@ contract GoodforBureauTest is Test {
             amount,
             keccak256(abi.encode("n", nonceSeq)),
             uint64(block.timestamp + 300),
-            keccak256(abi.encode("r", nonceSeq))
+            keccak256(abi.encode("r", nonceSeq)),
+            "POST gateway.usebuy.ai/v1/browser/sessions"
         );
     }
 
@@ -197,21 +198,28 @@ contract GoodforBureauTest is Test {
 
     function test_refReplayRefused() public {
         vm.startPrank(issuer);
-        bureau.draw(A, seller, address(usdt), 10_000, bytes32("n1"), uint64(block.timestamp + 60), bytes32("ref"));
+        bureau.draw(A, seller, address(usdt), 10_000, bytes32("n1"), uint64(block.timestamp + 60), bytes32("ref"), "m");
         vm.expectRevert(GoodforBureau.RefUsed.selector);
-        bureau.draw(A, seller, address(usdt), 10_000, bytes32("n2"), uint64(block.timestamp + 60), bytes32("ref"));
+        bureau.draw(A, seller, address(usdt), 10_000, bytes32("n2"), uint64(block.timestamp + 60), bytes32("ref"), "m");
         vm.stopPrank();
+    }
+
+    function test_memoLengthBounded() public {
+        string memory long = string(new bytes(161));
+        vm.prank(issuer);
+        vm.expectRevert(GoodforBureau.MemoTooLong.selector);
+        bureau.draw(A, seller, address(usdt), 10_000, bytes32("n"), uint64(block.timestamp + 60), bytes32("r"), long);
     }
 
     function test_onlyIssuerDraws() public {
         vm.expectRevert(GoodforBureau.NotIssuer.selector);
-        bureau.draw(A, seller, address(usdt), 10_000, bytes32("n"), uint64(block.timestamp + 60), bytes32("r"));
+        bureau.draw(A, seller, address(usdt), 10_000, bytes32("n"), uint64(block.timestamp + 60), bytes32("r"), "m");
     }
 
     function test_unknownAssetRefused() public {
         vm.prank(issuer);
         vm.expectRevert(GoodforBureau.UnknownAsset.selector);
-        bureau.draw(A, seller, address(0xdead), 10_000, bytes32("n"), uint64(block.timestamp + 60), bytes32("r"));
+        bureau.draw(A, seller, address(0xdead), 10_000, bytes32("n"), uint64(block.timestamp + 60), bytes32("r"), "m");
     }
 
     function test_freezeByOwnAgentStopsSibling() public {
@@ -380,7 +388,7 @@ contract GoodforBureauTest is Test {
         vm.prank(issuer);
         bureau.setIssuer(next);
         vm.prank(next);
-        bureau.draw(A, seller, address(usdt), 10_000, bytes32("n"), uint64(block.timestamp + 60), bytes32("r"));
+        bureau.draw(A, seller, address(usdt), 10_000, bytes32("n"), uint64(block.timestamp + 60), bytes32("r"), "m");
     }
 
     // ---------- invariant-style fuzz: shared limit holds across agents ----------
@@ -397,7 +405,8 @@ contract GoodforBureauTest is Test {
                 a,
                 keccak256(abi.encode("fn", nonceSeq)),
                 uint64(block.timestamp + 300),
-                keccak256(abi.encode("fr", nonceSeq))
+                keccak256(abi.encode("fr", nonceSeq)),
+                "m"
             ) {} catch {}
             GoodforBureau.Standing memory s = bureau.standing(A);
             assertLe(s.outstanding, 1_000_000);
