@@ -15,7 +15,8 @@
     "next": "16.5.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "viem": "2.58.8"
+    "viem": "2.58.8",
+    "@x402/core": "2.33.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

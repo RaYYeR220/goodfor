@@ -9,4 +9,5 @@ export * from "./authorize";
 export * from "./settle";
 export * from "./freeze";
 export * from "./activity";
+export * from "./seller";
 export { bureauAbi } from "./abi/bureau";

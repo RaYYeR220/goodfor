@@ -16,6 +16,9 @@ importers:
       '@goodfor/issuer':
         specifier: workspace:*
         version: link:../../packages/issuer
+      '@x402/core':
+        specifier: 2.33.0
+        version: 2.33.0
       next:
         specifier: 16.5.0
         version: 16.5.0(@types/node@22.20.7)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -131,6 +134,9 @@ importers:
       '@goodfor/issuer':
         specifier: workspace:*
         version: link:../packages/issuer
+      '@selfxyz/agent-sdk':
+        specifier: 0.3.1
+        version: 0.3.1
       viem:
         specifier: 2.58.8
         version: 2.58.8(typescript@5.9.3)(zod@4.6.7)
