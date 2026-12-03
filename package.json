@@ -1,0 +1,11 @@
+{
+  "name": "goodfor",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test:contracts": "cd contracts && forge test",
+    "test:fork": "cd contracts && forge test --match-contract Fork --fork-url https://forno.celo.org",
+    "test": "pnpm -r --if-present test && pnpm test:contracts"
+  }
+}
