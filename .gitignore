@@ -1,0 +1,49 @@
+# deps / build
+node_modules/
+.next/
+dist/
+out/
+.turbo/
+coverage/
+*.tsbuildinfo
+.vercel/
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# internal / working notes (never published)
+BRIEF.md
+SHIP-STATE.md
+ALTERNATIVES.md
+submission*.md
+.remember/
+MEMORY.md
+superpowers/
+docs/superpowers/
+.agents/
+.claude/
+*-internal/
+internal/
+*-backup*
+*.bundle
+scratch/
+notes/
+ui-prototypes/
+mockups/
+design-ref/
+variants/
+screencast/
+video/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
