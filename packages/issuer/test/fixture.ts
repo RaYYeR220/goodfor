@@ -1,8 +1,8 @@
 import type { ChildProcess } from "node:child_process";
 import type { Address, Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { makeConfig, NETWORKS, type IssuerConfig } from "../src/index.js";
-import { ANVIL_KEYS, clients, deploy, send, startAnvil } from "./anvil.js";
+import { makeConfig, NETWORKS, type IssuerConfig } from "../src/index";
+import { ANVIL_KEYS, clients, deploy, send, startAnvil } from "./anvil";
 
 export interface Local {
   anvil: { proc: ChildProcess; url: string };

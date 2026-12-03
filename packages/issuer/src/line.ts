@@ -1,6 +1,6 @@
 import { getAddress, type Address, type Hex } from "viem";
-import { bureauAbi } from "./abi/bureau.js";
-import type { IssuerConfig } from "./config.js";
+import { bureauAbi } from "./abi/bureau";
+import type { IssuerConfig } from "./config";
 
 export const REASON_CODES: Record<number, string> = {
   0: "ok",

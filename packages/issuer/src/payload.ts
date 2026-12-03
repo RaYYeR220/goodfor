@@ -1,8 +1,8 @@
 import { encodePaymentSignatureHeader } from "@x402/core/http";
 import type { PaymentPayload } from "@x402/core/types";
 import { bytesToHex, getAddress, type Hex, type LocalAccount } from "viem";
-import type { NetworkInfo } from "./networks.js";
-import type { Offer, PaymentRequiredDoc } from "./requirements.js";
+import type { NetworkInfo } from "./networks";
+import type { Offer, PaymentRequiredDoc } from "./requirements";
 
 export const TRANSFER_WITH_AUTHORIZATION_TYPES = {
   TransferWithAuthorization: [

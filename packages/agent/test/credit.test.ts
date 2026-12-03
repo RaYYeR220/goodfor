@@ -4,8 +4,8 @@ import type { AddressInfo } from "node:net";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { authorize, freezeLine, readStanding } from "@goodfor/issuer";
-import { setupLocal, type Local } from "../../issuer/test/fixture.js";
-import { createGoodfor, CreditRefused } from "../src/index.js";
+import { setupLocal, type Local } from "../../issuer/test/fixture";
+import { createGoodfor, CreditRefused } from "../src/index";
 
 let local: Local;
 let issuerServer: Server;

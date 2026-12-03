@@ -1,5 +1,5 @@
 import { getAddress, isAddress, type Address } from "viem";
-import type { NetworkInfo } from "./networks.js";
+import type { NetworkInfo } from "./networks";
 
 /** A payment option as a seller lists it, normalised across x402 v1 and v2. */
 export interface Offer {

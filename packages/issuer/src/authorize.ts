@@ -1,12 +1,12 @@
 import { erc20Abi, keccak256, parseEventLogs, toBytes, type Address, type Hex } from "viem";
-import { bureauAbi } from "./abi/bureau.js";
-import type { IssuerConfig } from "./config.js";
-import { DRAW_CAP } from "./networks.js";
-import { signFromFloat } from "./payload.js";
-import { refusalFrom, type Refusal } from "./refusals.js";
-import { chooseOffer, memoFor, readPaymentRequired, UnsupportedPayment } from "./requirements.js";
-import { checkAgent } from "./self.js";
-import { readStanding, type LineView } from "./line.js";
+import { bureauAbi } from "./abi/bureau";
+import type { IssuerConfig } from "./config";
+import { DRAW_CAP } from "./networks";
+import { signFromFloat } from "./payload";
+import { refusalFrom, type Refusal } from "./refusals";
+import { chooseOffer, memoFor, readPaymentRequired, UnsupportedPayment } from "./requirements";
+import { checkAgent } from "./self";
+import { readStanding, type LineView } from "./line";
 
 /** What an agent sends to /authorize after a seller answered 402. Signed with its Self Agent ID key. */
 export interface AuthorizeBody {

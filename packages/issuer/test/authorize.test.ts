@@ -5,9 +5,9 @@ import type { ChildProcess } from "node:child_process";
 import { recoverTypedDataAddress, type Address, type Hex } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { authorize, TRANSFER_WITH_AUTHORIZATION_TYPES, type IssuerConfig } from "../src/index.js";
-import { ANVIL_KEYS } from "./anvil.js";
-import { setupLocal } from "./fixture.js";
+import { authorize, TRANSFER_WITH_AUTHORIZATION_TYPES, type IssuerConfig } from "../src/index";
+import { ANVIL_KEYS } from "./anvil";
+import { setupLocal } from "./fixture";
 
 const H1 = 111n;
 const H2 = 222n;

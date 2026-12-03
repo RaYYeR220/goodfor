@@ -13,7 +13,7 @@ import {
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { celo, celoSepolia } from "viem/chains";
-import { NETWORKS, type NetworkInfo, type NetworkName } from "./networks.js";
+import { NETWORKS, type NetworkInfo, type NetworkName } from "./networks";
 
 export interface IssuerConfig {
   net: NetworkInfo;

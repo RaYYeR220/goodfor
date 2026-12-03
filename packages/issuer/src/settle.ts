@@ -2,9 +2,9 @@ import { HTTPFacilitatorClient } from "@x402/core/server";
 import { decodePaymentSignatureHeader, encodePaymentRequiredHeader, encodePaymentResponseHeader } from "@x402/core/http";
 import type { PaymentPayload, PaymentRequired, PaymentRequirements } from "@x402/core/types";
 import { getAddress, parseEventLogs, type Address, type Hex } from "viem";
-import { bureauAbi } from "./abi/bureau.js";
-import type { IssuerConfig } from "./config.js";
-import { readStanding, type LineView } from "./line.js";
+import { bureauAbi } from "./abi/bureau";
+import type { IssuerConfig } from "./config";
+import { readStanding, type LineView } from "./line";
 
 export function statementTerms(cfg: IssuerConfig, line: LineView, resourceUrl: string): PaymentRequired {
   const amount = line.outstanding;

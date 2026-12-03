@@ -1,6 +1,6 @@
 import { SelfAgentVerifier } from "@selfxyz/agent-sdk";
 import { getAddress, type Address } from "viem";
-import type { IssuerConfig } from "./config.js";
+import type { IssuerConfig } from "./config";
 
 export type AgentCheck =
   | { ok: true; agent: Address; agentId: bigint }

@@ -1,9 +1,9 @@
 import type { Hex } from "viem";
-import { bureauAbi } from "./abi/bureau.js";
-import type { HttpLikeRequest } from "./authorize.js";
-import type { IssuerConfig } from "./config.js";
-import { readStanding, type LineView } from "./line.js";
-import { checkAgent } from "./self.js";
+import { bureauAbi } from "./abi/bureau";
+import type { HttpLikeRequest } from "./authorize";
+import type { IssuerConfig } from "./config";
+import { readStanding, type LineView } from "./line";
+import { checkAgent } from "./self";
 
 export type FreezeResult =
   | { ok: true; status: 200; tx: Hex; frozen: boolean; line: LineView }
