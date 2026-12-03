@@ -13,7 +13,7 @@ Goodfor lets an agent pay x402 APIs on Celo without holding money. The person be
 
 ## Requirements
 
-1. A **Self Agent ID** for the agent (register at https://app.ai.self.xyz or with `@selfxyz/agent-sdk`). The agent key signs every request. It needs no balance.
+1. A **Self Agent ID** for the agent (register with `@selfxyz/agent-sdk`, its CLI `self-agent register`, or the Self MCP at `https://agent-api.self.xyz/api/mcp`; the person scans their passport in the Self app). The agent key signs every request. It needs no balance.
 2. Nothing else. No API key, no account, no deposit.
 
 ## Use it
