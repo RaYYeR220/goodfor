@@ -55,6 +55,22 @@ contract MockSelfRegistry is ISelfAgentRegistry {
         return agents[id].nullifier;
     }
 
+    function proofExpiresAt(uint256 id) external view returns (uint256) {
+        return agents[id].fresh ? block.timestamp + 365 days : block.timestamp - 1;
+    }
+
+    function getProofProvider(uint256) external pure returns (address) {
+        return address(0x5e1f);
+    }
+
+    function selfProofProvider() external pure returns (address) {
+        return address(0x5e1f);
+    }
+
+    function getAgentCountForHuman(uint256) external pure returns (uint256) {
+        return 1;
+    }
+
     function getAgentCredentials(uint256 id) external view returns (AgentCredentials memory c) {
         c.olderThan = agents[id].olderThan;
         c.ofac[0] = agents[id].ofac0;
