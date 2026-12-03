@@ -47,3 +47,5 @@ video/
 Thumbs.db
 .idea/
 .vscode/
+
+.vercel

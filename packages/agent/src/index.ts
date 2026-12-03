@@ -4,7 +4,7 @@ import { ExactEvmScheme } from "@x402/evm/exact/client";
 import { privateKeyToAccount } from "viem/accounts";
 import type { Hex } from "viem";
 
-export const DEFAULT_ISSUER = "https://goodfor.vercel.app";
+export const DEFAULT_ISSUER = "https://goodfor-credit.vercel.app";
 
 export interface GoodforOptions {
   /** The agent's Self Agent ID key (secp256k1). It signs requests; it never needs a balance. */
