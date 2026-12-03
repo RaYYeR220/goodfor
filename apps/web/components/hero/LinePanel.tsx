@@ -39,7 +39,7 @@ function bigParts(units: number) {
 function rowInspect(r: RowItem, live: boolean): Inspect {
   return {
     title: `${r.drawId ? `Draw #${r.drawId} · ` : ""}signed by agent #${r.agent} · paid from Goodfor's float`,
-    detail: `tx ${r.tx} · block ${r.block}${r.memo ? ` · memo “${r.memo}”` : ""}${live ? "" : " · sample"}`,
+    detail: live ? `tx ${r.tx} · block ${r.block}${r.memo ? ` · memo “${r.memo}”` : ""}` : `sample row, not a transaction${r.memo ? ` · memo “${r.memo}”` : ""}`,
     href: r.txFull ? `https://celoscan.io/tx/${r.txFull}` : undefined,
   };
 }
@@ -502,7 +502,7 @@ function Vault({ step, hover, available }: { step: number; hover: Hover; availab
     <div className={s.vault}>
       <div className={`${s.vLeft} ${step >= 1 ? s.on : ""}`}>
         <span className={s.vWho}>
-          Agent <b className="mono">#252</b> · errand runner
+          Agent <b className="mono">#901</b> · errand runner
         </span>
         <span className={s.vZero}>$0.00</span>
         <span className={s.vSub}>
@@ -575,10 +575,10 @@ function Settle({ step, hover }: { step: number; hover: Hover }) {
         className={`${s.sfoot} ${step >= 4 ? s.on : ""}`}
         {...hover({
           title: "Settlement recorded on GoodforBureau",
-          detail: `settle tx ${SETTLEMENT.tx} · block ${SETTLEMENT.block.toLocaleString("en-US")} · the token's own EIP-3009 state confirms the payment · sample`,
+          detail: `sample settlement · on the live line the token's own EIP-3009 state confirms the payment`,
         })}
       >
-        settle tx <span className="mono">{SETTLEMENT.tx}</span> · statement #2 opens · all 5 agents can draw again
+        settled over x402 · statement #2 opens · all 5 agents can draw again
       </button>
     </div>
   );

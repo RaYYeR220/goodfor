@@ -155,9 +155,9 @@ export const SAMPLE_SCENES: Scene[] = [
     caption: "Credit can't pay the person who owes it.",
     start: carry("selfdeal"),
     steps: [
-      { wait: 150, apply: set({ hot: ["255"] }) },
-      { wait: 1000, apply: set({ hot: ["255"], marked: ["253"] }) },
-      { wait: 1000, apply: set({ hot: ["255", "253"], marked: ["253"] }) },
+      { wait: 150, apply: set({ hot: ["904"] }) },
+      { wait: 1000, apply: set({ hot: ["904"], marked: ["902"] }) },
+      { wait: 1000, apply: set({ hot: ["904", "902"], marked: ["902"] }) },
     ],
     hold: 2800,
   },
@@ -168,8 +168,8 @@ export const SAMPLE_SCENES: Scene[] = [
     start: carry("full"),
     steps: [
       { wait: 150 },
-      { wait: 800, apply: set({ hot: ["258"] }) },
-      { wait: 1100, apply: set({ hot: ["258"], marked: ALL }) },
+      { wait: 800, apply: set({ hot: ["907"] }) },
+      { wait: 1100, apply: set({ hot: ["907"], marked: ALL }) },
     ],
     hold: 2800,
   },
@@ -179,7 +179,7 @@ export const SAMPLE_SCENES: Scene[] = [
     caption: "The agent itself holds nothing worth stealing.",
     start: carry("vault"),
     steps: [
-      { wait: 150, apply: set({ hot: ["252"] }) },
+      { wait: 150, apply: set({ hot: ["901"] }) },
       { wait: 500 },
       { wait: 450 },
       { wait: 450 },
