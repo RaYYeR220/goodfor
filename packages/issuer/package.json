@@ -4,10 +4,13 @@
   "private": true,
   "type": "module",
   "main": "src/index.ts",
-  "exports": { ".": "./src/index.ts" },
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "test": "vitest run --exclude test/fork.e2e.test.ts",
+    "typecheck": "tsc --noEmit",
+    "test:fork": "FORK_E2E=1 vitest run test/fork.e2e.test.ts"
   },
   "dependencies": {
     "@celo/attribution-tags": "0.7.0",
