@@ -235,7 +235,7 @@ export function LinePanel({ probe }: { probe: boolean }) {
           )}
         </div>
 
-        <div className={s.chips}>
+        <div className={s.chips} style={{ gridTemplateColumns: `repeat(${Math.min(5, Math.max(1, frame.chips.length))}, minmax(0, 1fr))` }}>
           {frame.chips.map((c) => (
             <button
               type="button"
@@ -506,7 +506,8 @@ function Vault({ step, hover, available }: { step: number; hover: Hover; availab
         </span>
         <span className={s.vZero}>$0.00</span>
         <span className={s.vSub}>
-          wallet · <span className="mono">$0.00 USD₮ · $0.00 CELO</span>
+          wallet balance
+          <span className="mono">USD₮ 0.00 · CELO 0.00</span>
         </span>
       </div>
       <div className={s.vList}>

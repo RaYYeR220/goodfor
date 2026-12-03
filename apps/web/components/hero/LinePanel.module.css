@@ -779,8 +779,14 @@
   font-size: 11.5px;
   color: var(--ink-3);
 }
+.vSub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
 .vSub .mono {
   color: var(--ink-2);
+  white-space: nowrap;
 }
 .vList {
   display: grid;
@@ -1133,6 +1139,8 @@
   .vSub {
     margin-top: 0;
     width: 100%;
+    flex-direction: row;
+    gap: 8px;
   }
   .vRow {
     padding: 7px 2px;
