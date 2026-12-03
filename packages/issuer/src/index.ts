@@ -7,4 +7,5 @@ export * from "./refusals.js";
 export * from "./line.js";
 export * from "./authorize.js";
 export * from "./settle.js";
+export * from "./freeze.js";
 export { bureauAbi } from "./abi/bureau.js";

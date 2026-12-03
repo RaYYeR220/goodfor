@@ -5,8 +5,9 @@ import type { ChildProcess } from "node:child_process";
 import { recoverTypedDataAddress, type Address, type Hex } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { authorize, makeConfig, NETWORKS, TRANSFER_WITH_AUTHORIZATION_TYPES, type IssuerConfig } from "../src/index.js";
-import { ANVIL_KEYS, clients, deploy, send, startAnvil } from "./anvil.js";
+import { authorize, TRANSFER_WITH_AUTHORIZATION_TYPES, type IssuerConfig } from "../src/index.js";
+import { ANVIL_KEYS } from "./anvil.js";
+import { setupLocal } from "./fixture.js";
 
 const H1 = 111n;
 const H2 = 222n;
@@ -62,48 +63,12 @@ function buy(amount = "3606", opts = {}) {
 }
 
 beforeAll(async () => {
-  anvil = await startAnvil(8547);
-  const w = clients(anvil.url);
-  reg = await deploy(w, "MockSelfRegistry");
-  const visa = await deploy(w, "MockVisa");
-  const rep = await deploy(w, "MockReputation");
-  usdt = await deploy(w, "MockUSD", ["Tether USD", "1"]);
-  usdc = await deploy(w, "MockUSD", ["USDC", "2"]);
-  const operator = privateKeyToAccount(ANVIL_KEYS[0]!).address;
-  const float = privateKeyToAccount(ANVIL_KEYS[1]!).address;
-  const bureau = await deploy(w, "GoodforBureau", [reg, visa, rep, usdt, usdc, float, operator, 3n * 86400n]);
-  await send(w, usdt, "MockUSD", "mint", [float, 10_000_000n]);
-  await send(w, reg, "MockSelfRegistry", "setAgent", [privateKeyToAccount(keyA).address, 1n, H1, 18n, true]);
-  await send(w, reg, "MockSelfRegistry", "setAgent", [privateKeyToAccount(keyB).address, 2n, H1, 0n, false]);
-  await send(w, reg, "MockSelfRegistry", "setAgent", [privateKeyToAccount(keyC).address, 3n, H2, 18n, true]);
-
-  const net = {
-    ...NETWORKS.mainnet,
-    chainId: 31337,
-    caip2: "eip155:31337" as const,
-    v1Name: "anvil",
-    rpcUrl: anvil.url,
-    usdt,
-    usdc,
-    selfRegistry: reg,
-    domains: {
-      [usdt.toLowerCase()]: { name: "Tether USD", version: "1", symbol: "USD₮" },
-      [usdc.toLowerCase()]: { name: "USDC", version: "2", symbol: "USDC" },
-    },
-  };
-  cfg = makeConfig({
-    network: "mainnet",
-    net,
-    chain: w.chain,
-    rpcUrl: anvil.url,
-    bureau,
-    floatKey: ANVIL_KEYS[1]!,
-    operatorKey: ANVIL_KEYS[0]!,
-    attributionCode: "celo_83a08bc8ccc2",
-    publicBaseUrl: "http://localhost:3000",
-    selfRegistry: reg,
-    requireSelfProvider: false,
-  });
+  const l = await setupLocal(8547);
+  anvil = l.anvil;
+  cfg = l.cfg;
+  reg = l.reg;
+  usdt = l.usdt;
+  usdc = l.usdc;
 });
 
 afterAll(() => {
