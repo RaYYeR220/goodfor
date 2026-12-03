@@ -30,6 +30,14 @@ _(Self Agent ID records appear here once registered)_
 ## 4. Read the code that decides
 
 <!-- gen:anchors -->
+- Self signature check before anything else (SelfAgentVerifier, every agent of a person accepted): [`packages/issuer/src/self.ts`](https://github.com/RaYYeR220/goodfor/blob/main/packages/issuer/src/self.ts#L50)
+- The bureau decides first: simulate, then record the draw on Celo; a revert is the refusal: [`packages/issuer/src/authorize.ts`](https://github.com/RaYYeR220/goodfor/blob/main/packages/issuer/src/authorize.ts#L100)
+- Registry read on-chain: agent → Self agentId, fresh proof, person (nullifier), credentials: [`contracts/src/GoodforBureau.sol`](https://github.com/RaYYeR220/goodfor/blob/main/contracts/src/GoodforBureau.sol#L347)
+- Credit line by disclosure: 18+ and OFAC screening, Celo Agent Visa tier, repayment history: [`contracts/src/GoodforBureau.sol`](https://github.com/RaYYeR220/goodfor/blob/main/contracts/src/GoodforBureau.sol#L360)
+- One line per person, shared by all of their agents: [`contracts/src/GoodforBureau.sol`](https://github.com/RaYYeR220/goodfor/blob/main/contracts/src/GoodforBureau.sol#L194)
+- A seller that is an agent of the same person is refused: [`contracts/src/GoodforBureau.sol`](https://github.com/RaYYeR220/goodfor/blob/main/contracts/src/GoodforBureau.sol#L191)
+- Settlement proven from the token's own EIP-3009 state and signature: [`contracts/src/GoodforBureau.sol`](https://github.com/RaYYeR220/goodfor/blob/main/contracts/src/GoodforBureau.sol#L270)
+- Outcome written to the agent's ERC-8004 reputation: [`contracts/src/GoodforBureau.sol`](https://github.com/RaYYeR220/goodfor/blob/main/contracts/src/GoodforBureau.sol#L384)
 <!-- /gen -->
 
 ## 5. Re-run the proof yourself

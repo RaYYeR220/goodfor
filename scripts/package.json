@@ -7,6 +7,7 @@
     "register:8004": "tsx register-8004.ts",
     "verify:onchain": "tsx verify-onchain.ts",
     "attacks": "tsx attacks.ts",
+    "render:docs": "tsx render-docs.ts",
     "register:self": "tsx register-self-agent.ts"
   },
   "dependencies": {
