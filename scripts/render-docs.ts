@@ -71,9 +71,12 @@ blocks.proof = [blocks.addresses, blocks.attacks, blocks.reconcile].filter(Boole
 for (const file of ["README.md", "JUDGES.md", "CHALLENGE_CHECKLIST.md"]) {
   const url = new URL(file, root);
   let s = readFileSync(url, "utf8");
-  s = s.replace(/<!-- (?:gen|results):(\w+) -->([\s\S]*?)<!-- \/(?:gen|results) -->/g, (all, name: string) =>
-    blocks[name] !== undefined && blocks[name] !== "" ? `<!-- gen:${name} -->\n${blocks[name]}\n<!-- /gen -->` : all,
-  );
+  // Blocks that sit inside a table cell stay on one line.
+  const inline = new Set(["selfIds", "x402hash", "identityLines", "erc8004"]);
+  s = s.replace(/<!-- (?:gen|results):(\w+) -->([\s\S]*?)<!-- \/(?:gen|results) -->/g, (all, name: string) => {
+    if (blocks[name] === undefined || blocks[name] === "") return all;
+    return inline.has(name) ? `<!-- gen:${name} -->${blocks[name]}<!-- /gen -->` : `<!-- gen:${name} -->\n${blocks[name]}\n<!-- /gen -->`;
+  });
   writeFileSync(url, s);
 }
 console.log("rendered:", Object.keys(blocks).filter((k) => blocks[k]).join(", "));
