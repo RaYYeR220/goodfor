@@ -22,7 +22,7 @@
   "updatedAt": "2026-12-06T12:01:09.461Z",
   "agentVault": {
     "walletPaymentTx": "0x39e518d213911066dfc054f13a025d2b880ca253bde7c41b9d51e15c1c20517b",
-    "walletAddress": "0x706f715900034cC34E9f637AFd4FE506340ACbC9",
+    "walletAddress": "0x706F715900034cC34E9f637Afd4FE506340ACBc9",
     "seller": "gateway.usebuy.ai reddit.posts.search",
     "amount": "0.005 USDT",
     "facilitatorSigner": "0x0d74D5Cefd2e7F24E623330ebE3d8D4cB45fFB48",
