@@ -41,5 +41,8 @@
       "address": "0x910AE68569D145Bf3bbA406374C72D2F6D265835",
       "disclosed": "nothing (human-backed only)"
     }
-  ]
+  ],
+  "firstDrawTx": "0xd0765cdd9c95efae8a0de86e8dd93fe232d10d294884b1a8f362af663eb1c773",
+  "firstX402Tx": "0x810e01a39440392972cb4a92d4e58a8be05807a2918484fa28b81cae2cbf84ec",
+  "firstVoidTx": "0xe17bef0565f318d244a565ce9a70f7ef69dad9df1314ca1b279b73afb308efe8"
 }

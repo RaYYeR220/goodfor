@@ -10,8 +10,9 @@ An agent that buys things today has to hold money: a hot wallet with a balance t
 - **Judge console** (no wallet, no keys, no funds): https://goodfor-credit.vercel.app/console
 - **Proof page:** https://goodfor-credit.vercel.app/proof · reviewer path: [JUDGES.md](JUDGES.md) · every claim and its evidence: [CLAIMS.md](CLAIMS.md)
 
-<!-- results:headline -->
-<!-- /results -->
+<!-- gen:headline -->
+**9/9 attacks refused with the expected code; control purchase paid** (2026-12-06 13:29 UTC).
+<!-- /gen -->
 
 ## What happens when an agent buys
 
@@ -75,8 +76,29 @@ await gf.freeze();    // any agent of the person freezes the whole line
 
 ## Proof
 
-<!-- results:proof -->
-<!-- /results -->
+<!-- gen:proof -->
+- GoodforBureau: [`0x8a178C6B5a640BD27B5957a526f9cC4Bd172E4aF`](https://celoscan.io/address/0x8a178C6B5a640BD27B5957a526f9cC4Bd172E4aF) (deployed in [this transaction](https://celoscan.io/tx/0x6a4b23da1f23d0bc93b6504e8226fe9628c290c7ef44533a0c1d25fe2917c807), block 84657620)
+- Float (pays sellers, receives statements): [`0x6be5A106c95cC6aDE8df0402D3aeC7Eb06Df3882`](https://celoscan.io/address/0x6be5A106c95cC6aDE8df0402D3aeC7Eb06Df3882)
+- Issuer operator (records draws): [`0xf990511b5728d33DbC316F363bF5D4a926E48585`](https://celoscan.io/address/0xf990511b5728d33DbC316F363bF5D4a926E48585)
+- A draw: [0xd0765cdd9c95efae8a0de86e8dd93fe232d10d294884b1a8f362af663eb1c773](https://celoscan.io/tx/0xd0765cdd9c95efae8a0de86e8dd93fe232d10d294884b1a8f362af663eb1c773)
+- Every transaction Goodfor sends carries the ERC-8021 attribution code `celo_cbd59e4499a6`.
+
+**9/9 attacks refused with the expected code; control purchase paid** (2026-12-06 13:29 UTC).
+
+| # | Attack | Expected | Got |
+|---|---|---|---|
+| A1 | unsigned request | `not_human_backed` | ✓ `401 not_human_backed` |
+| A2 | agent with no human behind it | `not_human_backed` | ✓ `401 not_human_backed` |
+| A3 | signature from another key, claimed address of a real agent | `not_human_backed` | ✓ `401 not_human_backed` |
+| A4 | body changed after signing | `not_human_backed` | ✓ `401 not_human_backed` |
+| A5 | same signed request sent twice | `not_human_backed | replay` | ✓ `401 not_human_backed` |
+| A6 | seller wallet is another agent of the same person | `self_dealing` | ✓ `403 self_dealing` |
+| A7 | seller wallet is Goodfor's own float | `self_dealing` | ✓ `403 self_dealing` |
+| A8 | price above the per-purchase cap | `over_draw_cap` | ✓ `403 over_draw_cap` |
+| A9 | payment terms on another chain | `unsupported_payment` | ✓ `422 unsupported_payment` |
+
+**Reconciliation: RECONCILED** at block 84662794: 11 draws, 9 float payments, 0 without a draw, 0 settlements (0 confirmed by the token).
+<!-- /gen -->
 
 ## Repository
 

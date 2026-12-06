@@ -8,7 +8,7 @@ import { SelfAgent } from "@selfxyz/agent-sdk";
 import { createGoodfor, CreditRefused } from "@goodfor/agent";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { NETWORKS } from "@goodfor/issuer";
-import { NETWORK, need } from "./lib";
+import { NETWORK, need, readDeployment } from "./lib";
 
 const ISSUER = (process.env.GOODFOR_ISSUER ?? "https://goodfor-credit.vercel.app").replace(/\/$/, "");
 const A = need("GOODFOR_AGENT_A_PK") as `0x${string}`;
@@ -85,7 +85,7 @@ await attack("A6", "seller wallet is another agent of the same person", ["self_d
   return post(b, await sign(A, b));
 });
 await attack("A7", "seller wallet is Goodfor's own float", ["self_dealing"], async () => {
-  const b = body(String((await (await fetch(`${ISSUER}/api/v1/stats`)).json()).float));
+  const b = body(String(readDeployment().float));
   return post(b, await sign(A, b));
 });
 await attack("A8", "price above the per-purchase cap", ["over_draw_cap"], async () => {

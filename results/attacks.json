@@ -1,0 +1,75 @@
+{
+  "issuer": "https://goodfor-credit.vercel.app",
+  "at": "2026-12-06T13:29:18.132Z",
+  "attacks": 9,
+  "refusedAsExpected": 9,
+  "control": {
+    "ok": true,
+    "detail": "200 draw 15 tx 0x1e78bf6067395ce5587337f70f603edb424e6a573871b2d815aa7984471b10e5"
+  },
+  "rows": [
+    {
+      "id": "A1",
+      "attack": "unsigned request",
+      "expect": "not_human_backed",
+      "got": "401 not_human_backed",
+      "pass": true
+    },
+    {
+      "id": "A2",
+      "attack": "agent with no human behind it",
+      "expect": "not_human_backed",
+      "got": "401 not_human_backed",
+      "pass": true
+    },
+    {
+      "id": "A3",
+      "attack": "signature from another key, claimed address of a real agent",
+      "expect": "not_human_backed",
+      "got": "401 not_human_backed",
+      "pass": true
+    },
+    {
+      "id": "A4",
+      "attack": "body changed after signing",
+      "expect": "not_human_backed",
+      "got": "401 not_human_backed",
+      "pass": true
+    },
+    {
+      "id": "A5",
+      "attack": "same signed request sent twice",
+      "expect": "not_human_backed | replay",
+      "got": "401 not_human_backed",
+      "pass": true
+    },
+    {
+      "id": "A6",
+      "attack": "seller wallet is another agent of the same person",
+      "expect": "self_dealing",
+      "got": "403 self_dealing",
+      "pass": true
+    },
+    {
+      "id": "A7",
+      "attack": "seller wallet is Goodfor's own float",
+      "expect": "self_dealing",
+      "got": "403 self_dealing",
+      "pass": true
+    },
+    {
+      "id": "A8",
+      "attack": "price above the per-purchase cap",
+      "expect": "over_draw_cap",
+      "got": "403 over_draw_cap",
+      "pass": true
+    },
+    {
+      "id": "A9",
+      "attack": "payment terms on another chain",
+      "expect": "unsupported_payment",
+      "got": "422 unsupported_payment",
+      "pass": true
+    }
+  ]
+}
