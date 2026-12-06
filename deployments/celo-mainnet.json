@@ -1,0 +1,23 @@
+{
+  "bureau": "0x8a178C6B5a640BD27B5957a526f9cC4Bd172E4aF",
+  "bureauBlock": "84657620",
+  "bureauTx": "0x6a4b23da1f23d0bc93b6504e8226fe9628c290c7ef44533a0c1d25fe2917c807",
+  "operator": "0xf990511b5728d33DbC316F363bF5D4a926E48585",
+  "float": "0x6be5A106c95cC6aDE8df0402D3aeC7Eb06Df3882",
+  "attributionCode": "celo_cbd59e4499a6",
+  "constructorArgs": [
+    "0xaC3DF9ABf80d0F5c020C06B04Cced27763355944",
+    "0xCa97f7586CF9De62B8ca516d7Ee25f6AEae5e109",
+    "0x69Da18CF4Ac27121FD99cEB06e38c3DC78F363f4",
+    "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+    "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+    "0x6be5A106c95cC6aDE8df0402D3aeC7Eb06Df3882",
+    "0xf990511b5728d33DbC316F363bF5D4a926E48585",
+    "259200"
+  ],
+  "chainId": 42220,
+  "issuer8004": "10284",
+  "issuer8004Tx": "0x4ee8ecac009cd13dcbae50ea8b8dab8d8f9f567482d18cb4337592a2deef6b55",
+  "agentURI": "https://goodfor-credit.vercel.app/.well-known/agent-registration.json",
+  "updatedAt": "2026-12-06T12:01:09.461Z"
+}
