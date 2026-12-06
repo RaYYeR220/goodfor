@@ -142,7 +142,7 @@ export async function settleStatement(
   });
   const rcpt = await cfg.publicClient.waitForTransactionReceipt({ hash: bureauTx, timeout: 30_000 });
   const [ev] = parseEventLogs({ abi: bureauAbi, eventName: "Settled", logs: rcpt.logs });
-  const after = await readStanding(cfg, agent);
+  const after = await readStanding(cfg, agent, rcpt.blockNumber);
   return {
     ok: true,
     status: 200,

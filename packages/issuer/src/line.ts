@@ -24,12 +24,13 @@ export interface LineView {
   adultScreened: boolean;
 }
 
-export async function readStanding(cfg: IssuerConfig, agent: Address): Promise<LineView> {
+export async function readStanding(cfg: IssuerConfig, agent: Address, atBlock?: bigint): Promise<LineView> {
   const s = await cfg.publicClient.readContract({
     address: cfg.bureau,
     abi: bureauAbi,
     functionName: "standing",
     args: [getAddress(agent)],
+    ...(atBlock ? { blockNumber: atBlock } : {}),
   });
   return {
     agent: getAddress(agent),

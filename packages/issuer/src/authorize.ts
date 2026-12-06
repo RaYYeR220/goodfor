@@ -142,7 +142,7 @@ export async function authorize(cfg: IssuerConfig, req: HttpLikeRequest): Promis
     return { ok: false, status: 409, code: "draw_reverted", message: `draw reverted on-chain (${tx})` };
   }
   const [ev] = parseEventLogs({ abi: bureauAbi, eventName: "Drawn", logs: rcpt.logs });
-  const line = await readStanding(cfg, who.agent);
+  const line = await readStanding(cfg, who.agent, rcpt.blockNumber);
   const bodySha3 = keccak256(toBytes(req.rawBody));
 
   return {

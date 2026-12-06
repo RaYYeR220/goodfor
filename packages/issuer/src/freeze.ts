@@ -31,6 +31,6 @@ export async function freezeLine(cfg: IssuerConfig, req: HttpLikeRequest): Promi
     chain: cfg.chain,
     account: cfg.operator,
   });
-  await cfg.publicClient.waitForTransactionReceipt({ hash: tx, timeout: 30_000 });
-  return { ok: true, status: 200, tx, frozen: on, line: await readStanding(cfg, who.agent) };
+  const rcpt = await cfg.publicClient.waitForTransactionReceipt({ hash: tx, timeout: 30_000 });
+  return { ok: true, status: 200, tx, frozen: on, line: await readStanding(cfg, who.agent, rcpt.blockNumber) };
 }
