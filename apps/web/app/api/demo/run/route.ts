@@ -3,7 +3,7 @@ import { generatePrivateKey } from "viem/accounts";
 import { json } from "@/lib/http";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 /**
  * Judge console. Each scenario runs a real agent against the live issuer on Celo mainnet. The demo

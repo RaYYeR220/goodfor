@@ -3,7 +3,7 @@ import { issuer } from "@/lib/issuer";
 import { CORS_PREFLIGHT, json, toIssuerRequest } from "@/lib/http";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 /** An agent got HTTP 402 from a seller and asks Goodfor to pay it on the person's credit line. */
 export async function POST(req: Request) {

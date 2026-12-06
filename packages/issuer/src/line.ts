@@ -53,15 +53,17 @@ export async function readStanding(cfg: IssuerConfig, agent: Address, atBlock?: 
  * already moved money and must still answer.
  */
 export async function readStandingAfter(cfg: IssuerConfig, agent: Address, block: bigint, fallback: LineView): Promise<LineView> {
-  for (let i = 0; i < 4; i++) {
+  const withTimeout = <T,>(p: Promise<T>, ms: number) =>
+    Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
+  for (let i = 0; i < 3; i++) {
     try {
-      return await readStanding(cfg, agent, block);
+      return await withTimeout(readStanding(cfg, agent, block), 2500);
     } catch {
-      await new Promise((r) => setTimeout(r, 700));
+      await new Promise((r) => setTimeout(r, 600));
     }
   }
   try {
-    return await readStanding(cfg, agent);
+    return await withTimeout(readStanding(cfg, agent), 4000);
   } catch {
     return fallback;
   }

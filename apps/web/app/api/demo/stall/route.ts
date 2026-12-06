@@ -2,7 +2,7 @@ import { NETWORKS, sellOnce } from "@goodfor/issuer";
 import { json } from "@/lib/http";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 /**
  * Demo stall: an ordinary x402 seller at $0.05 whose wallet is Goodfor's own demo wallet. The judge
