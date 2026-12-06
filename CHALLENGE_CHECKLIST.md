@@ -16,9 +16,9 @@
 
 | Requirement | Evidence |
 |---|---|
-| The agent signs in to a regular website through Agent Vault | `agents/runner`; run report `results/runner-*.json` |
-| At least one x402 payment through Celo's native facilitator (the Agent Vault wallet can make it) | run report: the Agent Vault wallet's payment to a buy route, tx hash |
-| A spending rule in Agent Vault, and what happens when the agent hits it | run report: `limit_reached`, the runner stops and reports instead of paying another way |
-| The agent never sees the card number or password | run report: mock tokens only (`av_login_…`), screenshot redaction `blackout` after the fill |
-| ERC-8004 identity | as above |
+| The agent signs in to a regular website through Agent Vault | Hugging Face (huggingface.co) through the Agent Vault proxy: `agents/runner/src/index.ts` `signInHuggingFace()`; run report [`results/runner-1796559856022.json`](results/runner-1796559856022.json) (`signedIn: true`) |
+| At least one x402 payment through Celo's native facilitator (the Agent Vault wallet can make it) | The Agent Vault wallet paid buy's Reddit search over x402: [0x39e518d2…517b](https://celoscan.io/tx/0x39e518d213911066dfc054f13a025d2b880ca253bde7c41b9d51e15c1c20517b), submitted by Celo's facilitator signer `0x0d74D5Ce…FB48` |
+| A spending rule in Agent Vault, and what happens when the agent hits it | the runner pays from the Vault wallet inside the agent card's limits; on `limit_reached` it stops and reports instead of paying another way (`payFromVault()` in `agents/runner/src/index.ts`) |
+| The agent never sees the card number or password | the run report shows only mock tokens (`av_login_huggingface_password_…`) and screenshot redaction `blackout` after the fill |
+| ERC-8004 identity | Goodfor issuer #10284 on the canonical registry; the runner's agent is Self Agent ID #276 |
 | Public X post | _(link added at submission)_ |
