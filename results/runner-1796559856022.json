@@ -1,0 +1,30 @@
+{
+  "topic": "hackathon prize pool agents",
+  "log": [
+    {
+      "at": "2026-12-06T12:24:02.504Z",
+      "step": "vault login",
+      "site": "huggingface.co",
+      "tokens": {
+        "identifier": "av_login_huggingface_username_c2xs6",
+        "password": "av_login_huggingface_password_c2xs6"
+      },
+      "note": "mock tokens; the proxy types the real values on huggingface.co only"
+    },
+    {
+      "at": "2026-12-06T12:24:09.688Z",
+      "step": "after the password fill",
+      "screenshotRedaction": "blackout",
+      "note": "once a vault value is on the page, the agent's own view is blacked out"
+    },
+    {
+      "at": "2026-12-06T12:24:15.831Z",
+      "step": "sign-in outcome",
+      "signedIn": true,
+      "loginFormLeft": 0,
+      "settingsLinks": 3,
+      "accountControl": true,
+      "errorText": []
+    }
+  ]
+}

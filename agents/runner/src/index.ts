@@ -4,14 +4,14 @@
  *   1. Research on credit: it pays x402 data APIs through Goodfor. Its own wallet holds $0.
  *   2. One paid source from the person's own money: the Agent Vault wallet pays a Buy route,
  *      inside the spending rule the person set in Agent Vault. When the rule says stop, it stops.
- *   3. Delivery: it signs in to the person's account on a regular website through Agent Vault
- *      (mock tokens; it never sees the password) and saves the result there as a draft.
+ *   3. It signs in to the person's Hugging Face account through Agent Vault (mock tokens; it never
+ *      sees the password) and confirms the session, without ever holding a credential.
  *
  * Every step is written to results/runner-<time>.json.
  *
  * env: RUNNER_SELF_KEY (the agent's Self Agent ID key), SELF_AGENT_PAY_API_KEY (Agent Vault),
  *      SELF_AGENT_PAY_PROXY_URL, SELF_AGENT_PAY_API_URL, VENICE_API_KEY, RUNNER_TOPIC,
- *      GOODFOR_ISSUER, RUNNER_SITE (devto)
+ *      GOODFOR_ISSUER
  */
 import { chromium, listTokens, payRequest, tokensForUrl, SelfAgentPayError } from "@agentvault/playwright";
 import { createGoodfor, CreditRefused } from "@goodfor/agent";
@@ -117,52 +117,51 @@ async function digest(posts: { text: string; url?: string; author?: string }[]) 
   return j.choices?.[0]?.message?.content ?? lines;
 }
 
-// ---------------------------------------------------------------- 4. deliver via Agent Vault sign-in
-async function deliverToDevTo(title: string, markdown: string) {
-  const loginUrl = "https://dev.to/enter";
+// ---------------------------------------------------------------- 4. sign in to the person's account via Agent Vault
+async function signInHuggingFace() {
+  const loginUrl = "https://huggingface.co/login";
   const { logins } = await tokensForUrl(loginUrl);
   const login = logins[0];
   if (!login) {
-    step("vault login", { site: "dev.to", found: false });
-    return;
+    step("vault login", { site: "huggingface.co", found: false });
+    return false;
   }
-  step("vault login", { site: "dev.to", tokens: { email: login.tokens.email, password: login.tokens.password }, note: "mock tokens; the proxy types the real values" });
+  const identifier = login.tokens.username ?? login.tokens.email;
+  step("vault login", { site: "huggingface.co", tokens: { identifier, password: login.tokens.password }, note: "mock tokens; the proxy types the real values on huggingface.co only" });
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
     await page.goto(loginUrl);
-    const emailSel = (await page.locator("#user_email").count()) ? "#user_email" : 'input[type="email"]';
-    await page.fill(emailSel, (login.tokens.email ?? login.tokens.username)!);
-    await page.fill("#user_password", login.tokens.password!);
+    await page.fill('form[action="/login"] input[name="username"]', identifier!);
+    await page.fill('form[action="/login"] input[name="password"]', login.tokens.password!);
     const shot = await page.screenshot();
-    step("after the password fill", { screenshotRedaction: (shot as unknown as { redaction: string }).redaction, note: "the agent's view goes black once a vault value is on the page" });
-    await page.click('input[type="submit"], button[type="submit"]');
+    step("after the password fill", {
+      screenshotRedaction: (shot as unknown as { redaction: string }).redaction,
+      note: "once a vault value is on the page, the agent's own view is blacked out",
+    });
+    await page.click('form[action="/login"] button[type="submit"]');
     await page.waitForLoadState?.("domcontentloaded");
+    await new Promise((r) => setTimeout(r, 2500));
+    const loginFormLeft = await page.locator('form[action="/login"]').count();
+    const settingsLinks = await page.locator('a[href^="/settings"]').count();
     const obs = (await page.observe()) as unknown as Record<string, unknown>;
-    step("sign-in outcome", { accountControl: obs.accountControl, signInPrompt: obs.signInPrompt, errorText: obs.errorText });
-    await page.goto("https://dev.to/new");
-    await page.fill("#article-form-title", title);
-    await page.fill("#article_body_markdown", markdown);
-    const save = page.locator('button:has-text("Save draft")');
-    if (await save.count()) {
-      await save.first().click();
-      step("delivered", { site: "dev.to", as: "draft", title });
-    } else {
-      step("delivery skipped", { reason: "no Save draft button visible" });
-    }
+    const signedIn = loginFormLeft === 0 && settingsLinks > 0;
+    step("sign-in outcome", { signedIn, loginFormLeft, settingsLinks, accountControl: obs.accountControl, errorText: obs.errorText });
+    return signedIn;
   } finally {
     await browser.close();
   }
 }
 
 // ---------------------------------------------------------------- run
-const posts = await researchOnCredit();
-await payFromVault(Number(process.env.RUNNER_VAULT_PAYMENTS ?? 2));
-const md = await digest(posts);
-step("digest", { chars: md.length });
-if ((process.env.RUNNER_SITE ?? "devto") === "devto") {
-  const date = new Date().toISOString().slice(0, 10);
-  await deliverToDevTo(`Open calls: ${TOPIC} (${date})`, `${md}\n\n*Collected by an agent that paid for its sources on credit.*`);
+const only = process.env.RUNNER_ONLY; // "vault" | "signin" | "credit" to run one part
+const posts = !only || only === "credit" ? await researchOnCredit() : [];
+if (!only || only === "vault") await payFromVault(Number(process.env.RUNNER_VAULT_PAYMENTS ?? 3));
+if (!only || only === "signin") await signInHuggingFace();
+if (posts.length) {
+  const md = await digest(posts);
+  step("digest", { chars: md.length });
+  console.log("\n" + md + "\n");
 }
 mkdirSync(new URL("../../../results", import.meta.url), { recursive: true });
 const file = new URL(`../../../results/runner-${Date.now()}.json`, import.meta.url);
