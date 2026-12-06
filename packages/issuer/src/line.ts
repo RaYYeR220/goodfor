@@ -97,7 +97,7 @@ export interface Statement {
 /** Rebuild a person's statement from bureau logs alone. */
 export async function readStatement(cfg: IssuerConfig, nullifier: bigint): Promise<Statement> {
   const latest = await cfg.publicClient.getBlockNumber();
-  const step = 50_000n;
+  const step = 5_000n;
   const items: StatementItem[] = [];
   for (let from = cfg.bureauDeployBlock; from <= latest; from += step) {
     const to = from + step - 1n > latest ? latest : from + step - 1n;

@@ -21,8 +21,8 @@ const erc3009 = parseAbi(["function authorizationState(address,bytes32) view ret
 
 async function logsInRange<T>(fn: (from: bigint, to: bigint) => Promise<T[]>): Promise<T[]> {
   const out: T[] = [];
-  for (let f = fromBlock; f <= latest; f += 20_000n) {
-    const t = f + 19_999n > latest ? latest : f + 19_999n;
+  for (let f = fromBlock; f <= latest; f += 5_000n) {
+    const t = f + 4_999n > latest ? latest : f + 4_999n;
     out.push(...(await fn(f, t)));
   }
   return out;

@@ -1,0 +1,16 @@
+{
+  "network": "mainnet",
+  "bureau": "0x8a178C6B5a640BD27B5957a526f9cC4Bd172E4aF",
+  "float": "0x6be5A106c95cC6aDE8df0402D3aeC7Eb06Df3882",
+  "asOfBlock": "84662794",
+  "draws": 11,
+  "drawsCollectedBySeller": 9,
+  "drawsOpenOrUncollected": 0,
+  "drawsVoided": 2,
+  "floatPayments": 9,
+  "floatPaymentsWithoutADraw": 0,
+  "settlements": 0,
+  "settlementsConfirmedByToken": 0,
+  "verdict": "RECONCILED",
+  "unmatched": []
+}

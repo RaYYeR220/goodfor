@@ -38,7 +38,7 @@ let cache: { at: number; value: Activity } | null = null;
 export async function readActivity(cfg: IssuerConfig, maxAgeMs = 20_000): Promise<Activity> {
   if (cache && Date.now() - cache.at < maxAgeMs) return cache.value;
   const latest = await cfg.publicClient.getBlockNumber();
-  const step = 50_000n;
+  const step = 5_000n;
   const items: ActivityItem[] = [];
   const lines = new Set<string>();
   const agents = new Set<string>();
