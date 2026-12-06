@@ -47,6 +47,26 @@ export async function readStanding(cfg: IssuerConfig, agent: Address, atBlock?: 
   };
 }
 
+/**
+ * The line right after a write we just made. Public RPC nodes can lag a block behind the receipt,
+ * so try the receipt's block a few times, then fall back to latest. Never throws: the caller has
+ * already moved money and must still answer.
+ */
+export async function readStandingAfter(cfg: IssuerConfig, agent: Address, block: bigint, fallback: LineView): Promise<LineView> {
+  for (let i = 0; i < 4; i++) {
+    try {
+      return await readStanding(cfg, agent, block);
+    } catch {
+      await new Promise((r) => setTimeout(r, 700));
+    }
+  }
+  try {
+    return await readStanding(cfg, agent);
+  } catch {
+    return fallback;
+  }
+}
+
 export interface StatementItem {
   kind: "draw" | "void" | "settlement";
   drawId?: string;

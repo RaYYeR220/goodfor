@@ -83,7 +83,13 @@ export function createGoodfor(opts: GoodforOptions) {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ resource: url, method, paymentRequired: { header, body } }),
     });
-    const verdict = (await auth.json()) as Record<string, unknown>;
+    const text = await auth.text();
+    let verdict: Record<string, unknown>;
+    try {
+      verdict = JSON.parse(text) as Record<string, unknown>;
+    } catch {
+      throw new CreditRefused(auth.status, "issuer_unavailable", text.slice(0, 200) || `issuer answered HTTP ${auth.status}`);
+    }
     if (!verdict.ok) {
       throw new CreditRefused(
         auth.status,

@@ -6,7 +6,7 @@ import { signFromFloat } from "./payload";
 import { refusalFrom, type Refusal } from "./refusals";
 import { chooseOffer, memoFor, readPaymentRequired, UnsupportedPayment } from "./requirements";
 import { checkAgent } from "./self";
-import { readStanding, type LineView } from "./line";
+import { readStanding, readStandingAfter, type LineView } from "./line";
 
 /** What an agent sends to /authorize after a seller answered 402. Signed with its Self Agent ID key. */
 export interface AuthorizeBody {
@@ -142,7 +142,19 @@ export async function authorize(cfg: IssuerConfig, req: HttpLikeRequest): Promis
     return { ok: false, status: 409, code: "draw_reverted", message: `draw reverted on-chain (${tx})` };
   }
   const [ev] = parseEventLogs({ abi: bureauAbi, eventName: "Drawn", logs: rcpt.logs });
-  const line = await readStanding(cfg, who.agent, rcpt.blockNumber);
+  const line = await readStandingAfter(cfg, who.agent, rcpt.blockNumber, {
+    agent: who.agent,
+    ok: true,
+    reason: "ok",
+    agentId: who.agentId.toString(),
+    nullifier: String(ev?.args.nullifier ?? "0"),
+    limit: "0",
+    outstanding: "0",
+    available: "0",
+    dueAt: 0,
+    visaTier: 0,
+    adultScreened: false,
+  });
   const bodySha3 = keccak256(toBytes(req.rawBody));
 
   return {

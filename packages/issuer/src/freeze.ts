@@ -2,7 +2,7 @@ import type { Hex } from "viem";
 import { bureauAbi } from "./abi/bureau";
 import type { HttpLikeRequest } from "./authorize";
 import type { IssuerConfig } from "./config";
-import { readStanding, type LineView } from "./line";
+import { readStanding, readStandingAfter, type LineView } from "./line";
 import { checkAgent } from "./self";
 
 export type FreezeResult =
@@ -32,5 +32,5 @@ export async function freezeLine(cfg: IssuerConfig, req: HttpLikeRequest): Promi
     account: cfg.operator,
   });
   const rcpt = await cfg.publicClient.waitForTransactionReceipt({ hash: tx, timeout: 30_000 });
-  return { ok: true, status: 200, tx, frozen: on, line: await readStanding(cfg, who.agent, rcpt.blockNumber) };
+  return { ok: true, status: 200, tx, frozen: on, line: await readStandingAfter(cfg, who.agent, rcpt.blockNumber, before) };
 }

@@ -4,7 +4,7 @@ import type { PaymentPayload, PaymentRequired, PaymentRequirements } from "@x402
 import { getAddress, parseEventLogs, type Address, type Hex } from "viem";
 import { bureauAbi } from "./abi/bureau";
 import type { IssuerConfig } from "./config";
-import { readStanding, type LineView } from "./line";
+import { readStanding, readStandingAfter, type LineView } from "./line";
 
 export function statementTerms(cfg: IssuerConfig, line: LineView, resourceUrl: string): PaymentRequired {
   const amount = line.outstanding;
@@ -142,7 +142,7 @@ export async function settleStatement(
   });
   const rcpt = await cfg.publicClient.waitForTransactionReceipt({ hash: bureauTx, timeout: 30_000 });
   const [ev] = parseEventLogs({ abi: bureauAbi, eventName: "Settled", logs: rcpt.logs });
-  const after = await readStanding(cfg, agent, rcpt.blockNumber);
+  const after = await readStandingAfter(cfg, agent, rcpt.blockNumber, line);
   return {
     ok: true,
     status: 200,
