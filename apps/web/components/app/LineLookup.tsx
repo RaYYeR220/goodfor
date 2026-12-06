@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Meter } from "./Meter";
+import { PayStatement } from "./PayStatement";
 import { Code } from "@/components/Code";
 import { addrUrl, dateShort, hostFromMemo, isAddress, isFullHash, short, txUrl, usd, usd4 } from "@/lib/format";
 import type { LineView, StatementItem, StatementResponse } from "@/lib/types";
@@ -199,7 +200,8 @@ function LineResult({ agent, data }: { agent: string; data: StatementResponse })
 
       <section className={s.lCol}>
         <h2 className={s.blockT}>Settle</h2>
-        <p className={s.colP}>The statement is an ordinary x402 resource. Ask for it, get a 402 with the amount owed ({usd(line.outstanding)}), pay it like any other API.</p>
+        <p className={s.colP}>The statement is an ordinary x402 resource. Ask for it, get a 402 with the amount owed ({usd(line.outstanding)}), pay it like any other API. From a browser wallet it is one signature and no gas.</p>
+        <PayStatement agent={agent} owed={line.outstanding} />
         <Code lang="sh">{`POST /api/v1/settle?agent=${agent}\n# 402 → pay → 200, line refilled`}</Code>
         <Code>{`await gf.settle(payerKey);`}</Code>
         <h2 className={s.blockT} style={{ marginTop: 28 }}>

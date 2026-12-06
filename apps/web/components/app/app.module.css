@@ -1115,3 +1115,26 @@
     transition: none;
   }
 }
+
+.payBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 6px 0 18px;
+}
+.payErr {
+  font-size: 13.5px;
+  color: var(--accent);
+  border: 1px solid var(--accent-soft, rgba(159, 179, 255, 0.3));
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.payOk {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px;
+}
