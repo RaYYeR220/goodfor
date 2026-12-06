@@ -27,5 +27,19 @@
     "amount": "0.005 USDT",
     "facilitatorSigner": "0x0d74D5Cefd2e7F24E623330ebE3d8D4cB45fFB48",
     "signInSite": "huggingface.co"
-  }
+  },
+  "selfAgents": [
+    {
+      "label": "A",
+      "agentId": "276",
+      "address": "0x31B519CB3e76d39E9A4f766c687FC46cCdb6E0e6",
+      "disclosed": "18+ and OFAC screening"
+    },
+    {
+      "label": "B",
+      "agentId": "277",
+      "address": "0x910AE68569D145Bf3bbA406374C72D2F6D265835",
+      "disclosed": "nothing (human-backed only)"
+    }
+  ]
 }
