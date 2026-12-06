@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   transpilePackages: ["@goodfor/issuer", "@goodfor/agent"],
-  serverExternalPackages: ["@selfxyz/agent-sdk", "ethers"],
+  serverExternalPackages: ["ethers"],
   poweredByHeader: false,
   agentRules: false,
   experimental: { agentUpgrade: false },
