@@ -15,7 +15,7 @@ Every public statement about Goodfor, with how you can check it.
 | A signed request is credited at most once | REPRODUCIBLE · VERIFIED-LIVE | `test_refReplayRefused`; scoreboard A5 |
 | Goodfor's float signature moves real USD₮ to an unmodified x402 seller | REPRODUCIBLE · VERIFIED-LIVE | `packages/issuer/test/fork.e2e.test.ts` (real USD₮ bytecode on a mainnet fork); live draws in JUDGES §2 |
 | Every payment that left the float matches a draw recorded on the bureau | VERIFIED-LIVE | `pnpm --filter @goodfor/scripts verify:onchain` → `results/reconcile.json` |
-| A settlement is applied only after the token itself shows the payment executed | REPRODUCIBLE | `test_settleNeedsTokenToHaveExecutedIt`, `test_settleSignatureMustPayFloat`, fork e2e "a person's own USD₮ payment to the float clears the line" |
+| A statement payment is applied only by the issuer after Celo's facilitator settled it, and only if the token marks the nonce used and the payer signed that exact transfer to the float | REPRODUCIBLE | `test_settleNeedsTokenToHaveExecutedIt`, `test_settleSignatureMustPayFloat`, `test_payersCannotApplyPaymentsThemselves`, fork e2e "a person's own USD₮ payment to the float clears the line" |
 | Paying on time raises the line; a missed due date blocks every agent of the person | REPRODUCIBLE | `test_settleReducesAndRaisesLimitOnTime`, `test_defaultAfterDueBlocksWholeHuman` |
 | The agent never holds funds: its wallet stays at $0 through every purchase | VERIFIED-LIVE | demo agents' addresses in JUDGES §3 (balance $0 on Celoscan) |
 | The agent never sees a password or card number when it signs in | VERIFIED-LIVE | runner report `results/runner-*.json` (screenshot redaction `blackout` after the vault fill) |
@@ -25,6 +25,7 @@ Every public statement about Goodfor, with how you can check it.
 
 - Goodfor does not underwrite people. A line's size depends only on what the person proved with Self, their Celo Agent Visa tier and their own repayment history on the bureau. There is no score from outside data.
 - Goodfor cannot tie an anonymous seller wallet to a person. Self-dealing is refused only when the seller is a registered Self agent of the same person.
+- Statement payments are applied to a line by the issuer, not by payers. An EIP-3009 nonce marked as used does not say which of two authorizations signed with that nonce executed, so a payer-submitted proof could be forged; the issuer only applies the authorization it saw Celo's facilitator settle.
 - The float's signing key is not on-chain enforced. The bureau records and limits every draw before the payment is released, and `verify:onchain` checks every float payment against a draw afterwards.
 - No yield, no token, no lending to anyone without a Self Agent ID.
 

@@ -55,8 +55,9 @@ contract GoodforBureau {
         uint32 drawCount;
         uint256 lastAgentId;
         bool opened;
-        bool frozen;
+        bool frozen; // set by the person (any of their agents)
         bool defaulted;
+        bool riskHold; // set by the issuer; the person cannot lift it
     }
 
     struct Draw {
@@ -111,6 +112,7 @@ contract GoodforBureau {
     event Defaulted(uint256 indexed nullifier, uint128 outstanding);
     event Cured(uint256 indexed nullifier);
     event FrozenSet(uint256 indexed nullifier, bool on, address by);
+    event RiskHoldSet(uint256 indexed nullifier, bool on);
     event IssuerChanged(address issuer);
 
     // ------------------------------------------------------------------ errors
@@ -130,7 +132,6 @@ contract GoodforBureau {
     error NotPaidOnToken();
     error BadSignature();
     error SettlementUsed();
-    error NotYourLine();
     error NoLine();
     error NotDue();
     error MemoTooLong();
@@ -225,9 +226,16 @@ contract GoodforBureau {
         emit Drawn(drawId, s.nullifier, s.agentId, agent, seller, asset, amount, nonce, ref, memo);
     }
 
-    function issuerFreeze(uint256 nullifier, bool on) external onlyIssuer {
+    /// @notice Relay a person's own freeze: the issuer checked the Self signature of one of their agents.
+    function personFreeze(uint256 nullifier, bool on) external onlyIssuer {
         _lines[nullifier].frozen = on;
         emit FrozenSet(nullifier, on, msg.sender);
+    }
+
+    /// @notice The issuer's own hold on a line (risk). A person's unfreeze does not lift it.
+    function issuerFreeze(uint256 nullifier, bool on) external onlyIssuer {
+        _lines[nullifier].riskHold = on;
+        emit RiskHoldSet(nullifier, on);
     }
 
     function setIssuer(address next) external onlyIssuer {
@@ -251,10 +259,12 @@ contract GoodforBureau {
         emit Voided(drawId, d.nullifier, d.amount);
     }
 
-    /// @notice Apply a payment to a line. The payment must already have executed on the token:
-    ///         an EIP-3009 transfer to the float, signed by `from`, whose nonce the token marks used.
-    ///         Anyone may submit it for the payer's own line; the issuer (the seller of the
-    ///         statement over x402) may attribute a payment from any wallet.
+    /// @notice Apply a statement payment to a line. Only the issuer applies payments: it sold the
+    ///         statement over x402 and saw Celo's facilitator settle this exact authorization. The
+    ///         bureau still checks that the token marks the nonce used and that `from` signed a
+    ///         transfer of `value` to the float with it. (The token's nonce state alone cannot prove
+    ///         which authorization executed: a payer could sign two with one nonce and execute the
+    ///         cheaper one. So this function is not open to payers.)
     function settle(
         uint256 nullifier,
         address asset,
@@ -264,17 +274,13 @@ contract GoodforBureau {
         uint256 validBefore,
         bytes32 nonce,
         bytes calldata signature
-    ) external {
+    ) external onlyIssuer {
         if (asset != usdt && asset != usdc) revert UnknownAsset();
         if (settlementUsed[from][nonce]) revert SettlementUsed();
         if (!IERC3009(asset).authorizationState(from, nonce)) revert NotPaidOnToken();
         bytes32 structHash = keccak256(abi.encode(TWA_TYPEHASH, from, float, value, validAfter, validBefore, nonce));
         bytes32 digest = keccak256(abi.encodePacked("\x19\x01", IERC3009(asset).DOMAIN_SEPARATOR(), structHash));
         if (!SignatureChecker.isValidSignatureNow(from, digest, signature)) revert BadSignature();
-        if (msg.sender != issuer) {
-            uint256 payerId = registry.getAgentId(_key(from));
-            if (payerId == 0 || registry.getHumanNullifier(payerId) != nullifier) revert NotYourLine();
-        }
         Line storage l = _lines[nullifier];
         if (!l.opened) revert NoLine();
         settlementUsed[from][nonce] = true;
@@ -368,7 +374,7 @@ contract GoodforBureau {
         s.available = s.limit > l.outstanding ? s.limit - l.outstanding : 0;
         s.dueAt = l.dueAt;
 
-        if (l.frozen) s.reason = R_FROZEN;
+        if (l.frozen || l.riskHold) s.reason = R_FROZEN;
         else if (l.defaulted) s.reason = R_DEFAULTED;
         s.ok = s.reason == OK;
     }

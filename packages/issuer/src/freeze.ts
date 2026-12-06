@@ -26,7 +26,7 @@ export async function freezeLine(cfg: IssuerConfig, req: HttpLikeRequest): Promi
   const tx = await cfg.operatorClient.writeContract({
     address: cfg.bureau,
     abi: bureauAbi,
-    functionName: "issuerFreeze",
+    functionName: "personFreeze",
     args: [BigInt(before.nullifier), on],
     chain: cfg.chain,
     account: cfg.operator,

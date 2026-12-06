@@ -85,7 +85,7 @@ contract GoodforBureauTest is Test {
     function _settle(uint256 pk, address from, uint256 nullifier, uint256 value, bytes32 nonce) internal {
         usdt.markUsed(from, nonce);
         bytes memory sig = _sig(pk, address(usdt), from, value, nonce);
-        vm.prank(from);
+        vm.prank(issuer);
         bureau.settle(nullifier, address(usdt), from, value, 0, type(uint64).max, nonce, sig);
     }
 
@@ -244,6 +244,26 @@ contract GoodforBureauTest is Test {
         bureau.issuerFreeze(H2, true);
         vm.expectRevert(GoodforBureau.LineFrozen.selector);
         _draw(C, seller, 10_000);
+        // the person cannot lift the issuer's hold
+        vm.prank(C);
+        bureau.freeze(false);
+        vm.expectRevert(GoodforBureau.LineFrozen.selector);
+        _draw(C, seller, 10_000);
+        vm.prank(issuer);
+        bureau.issuerFreeze(H2, false);
+        _draw(C, seller, 10_000);
+    }
+
+    function test_personFreezeRelayedByIssuer() public {
+        vm.prank(issuer);
+        bureau.personFreeze(H1, true);
+        vm.expectRevert(GoodforBureau.LineFrozen.selector);
+        _draw(B, seller, 10_000);
+        vm.prank(A);
+        bureau.freeze(false);
+        _draw(B, seller, 10_000);
+        vm.expectRevert(GoodforBureau.NotIssuer.selector);
+        bureau.personFreeze(H1, true);
     }
 
     // ---------- void ----------
@@ -283,7 +303,7 @@ contract GoodforBureauTest is Test {
     function test_settleNeedsTokenToHaveExecutedIt() public {
         _draw(A, seller, 50_000);
         bytes memory sig = _sig(pkA, address(usdt), A, 50_000, bytes32("s2"));
-        vm.prank(A);
+        vm.prank(issuer);
         vm.expectRevert(GoodforBureau.NotPaidOnToken.selector);
         bureau.settle(H1, address(usdt), A, 50_000, 0, type(uint64).max, bytes32("s2"), sig);
     }
@@ -293,7 +313,7 @@ contract GoodforBureauTest is Test {
         usdt.markUsed(A, bytes32("s3"));
         // signature for a different value -> digest mismatch
         bytes memory sig = _sig(pkA, address(usdt), A, 1, bytes32("s3"));
-        vm.prank(A);
+        vm.prank(issuer);
         vm.expectRevert(GoodforBureau.BadSignature.selector);
         bureau.settle(H1, address(usdt), A, 50_000, 0, type(uint64).max, bytes32("s3"), sig);
     }
@@ -302,23 +322,29 @@ contract GoodforBureauTest is Test {
         _draw(A, seller, 50_000);
         _settle(pkA, A, H1, 20_000, bytes32("s4"));
         bytes memory sig = _sig(pkA, address(usdt), A, 20_000, bytes32("s4"));
-        vm.prank(A);
+        vm.prank(issuer);
         vm.expectRevert(GoodforBureau.SettlementUsed.selector);
         bureau.settle(H1, address(usdt), A, 20_000, 0, type(uint64).max, bytes32("s4"), sig);
     }
 
-    function test_strangerCannotClaimSomeoneElsesPayment() public {
+    function test_payersCannotApplyPaymentsThemselves() public {
         _draw(A, seller, 50_000);
-        _draw(C, seller, 50_000);
-        // A paid; C (another human) tries to apply A's payment to its own line
+        // A signs two authorizations with one nonce: a real $0.000001 transfer it executes,
+        // and a $0.05 "payment" it never executes. The token now marks the nonce used.
         usdt.markUsed(A, bytes32("s5"));
-        bytes memory sig = _sig(pkA, address(usdt), A, 50_000, bytes32("s5"));
+        bytes memory fake = _sig(pkA, address(usdt), A, 50_000, bytes32("s5"));
+        vm.prank(A);
+        vm.expectRevert(GoodforBureau.NotIssuer.selector);
+        bureau.settle(H1, address(usdt), A, 50_000, 0, type(uint64).max, bytes32("s5"), fake);
         vm.prank(C);
-        vm.expectRevert(GoodforBureau.NotYourLine.selector);
-        bureau.settle(H2, address(usdt), A, 50_000, 0, type(uint64).max, bytes32("s5"), sig);
-        // the issuer (the x402 seller of the statement) may attribute a payment from any wallet
-        vm.prank(issuer);
-        bureau.settle(H1, address(usdt), A, 50_000, 0, type(uint64).max, bytes32("s5"), sig);
+        vm.expectRevert(GoodforBureau.NotIssuer.selector);
+        bureau.settle(H1, address(usdt), A, 50_000, 0, type(uint64).max, bytes32("s5"), fake);
+        assertEq(bureau.standing(A).outstanding, 50_000);
+    }
+
+    function test_issuerAttributesAPaymentFromAnyWallet() public {
+        _draw(A, seller, 50_000);
+        _settle(pkC, C, H1, 50_000, bytes32("s5b"));
         assertEq(bureau.standing(A).outstanding, 0);
     }
 
@@ -326,7 +352,7 @@ contract GoodforBureauTest is Test {
         _draw(A, seller, 50_000);
         usdc.markUsed(A, bytes32("s6"));
         bytes memory sig = _sig(pkA, address(usdc), A, 50_000, bytes32("s6"));
-        vm.prank(A);
+        vm.prank(issuer);
         bureau.settle(H1, address(usdc), A, 50_000, 0, type(uint64).max, bytes32("s6"), sig);
         assertEq(bureau.standing(A).outstanding, 0);
     }

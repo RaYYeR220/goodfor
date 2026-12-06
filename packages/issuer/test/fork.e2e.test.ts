@@ -122,7 +122,7 @@ describe.skipIf(!RUN)("mainnet fork: real USD₮ EIP-3009", () => {
       bureau,
       floatKey,
       operatorKey: ANVIL_KEYS[0]!,
-      attributionCode: "celo_83a08bc8ccc2",
+      attributionCode: "celo_cbd59e4499a6",
       publicBaseUrl: "http://localhost:3000",
       selfRegistry: reg,
       requireSelfProvider: false,
@@ -169,9 +169,8 @@ describe.skipIf(!RUN)("mainnet fork: real USD₮ EIP-3009", () => {
       message: auth,
     });
     await facilitatorSubmits({ signature, authorization: Object.fromEntries(Object.entries(auth).map(([k, v]) => [k, String(v)])) }, USDT);
-    const agentWallet = createWalletClient({ account: agentA, chain: celo, transport: http(URL) });
-    await rpc("anvil_setBalance", [agentA.address, "0x56BC75E2D63100000"]);
-    const hash = await agentWallet.writeContract({
+    // only the issuer applies statement payments (it saw the facilitator settle this authorization)
+    const hash = await deployer.writeContract({
       address: cfg.bureau,
       abi: bureauAbi,
       functionName: "settle",

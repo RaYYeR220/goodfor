@@ -52,7 +52,7 @@ export async function setupLocal(port: number): Promise<Local> {
     bureau,
     floatKey: ANVIL_KEYS[1]!,
     operatorKey: ANVIL_KEYS[0]!,
-    attributionCode: "celo_83a08bc8ccc2",
+    attributionCode: "celo_cbd59e4499a6",
     publicBaseUrl: "http://localhost:3000",
     selfRegistry: reg,
     requireSelfProvider: false,

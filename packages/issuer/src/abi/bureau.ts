@@ -473,6 +473,11 @@ export const bureauAbi = [
             "name": "defaulted",
             "type": "bool",
             "internalType": "bool"
+          },
+          {
+            "name": "riskHold",
+            "type": "bool",
+            "internalType": "bool"
           }
         ]
       }
@@ -487,6 +492,24 @@ export const bureauAbi = [
         "name": "nullifier",
         "type": "uint256",
         "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "personFreeze",
+    "inputs": [
+      {
+        "name": "nullifier",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "on",
+        "type": "bool",
+        "internalType": "bool"
       }
     ],
     "outputs": [],
@@ -922,6 +945,25 @@ export const bureauAbi = [
   },
   {
     "type": "event",
+    "name": "RiskHoldSet",
+    "inputs": [
+      {
+        "name": "nullifier",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "on",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "Settled",
     "inputs": [
       {
@@ -1058,11 +1100,6 @@ export const bureauAbi = [
         "internalType": "uint8"
       }
     ]
-  },
-  {
-    "type": "error",
-    "name": "NotYourLine",
-    "inputs": []
   },
   {
     "type": "error",

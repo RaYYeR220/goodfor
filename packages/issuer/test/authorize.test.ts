@@ -107,7 +107,7 @@ describe("authorize", () => {
     expect(r.draw.nonce).toBe(p.authorization.nonce);
     // the attribution tag rides on the draw transaction
     const tagged = await verifyTx({ client: cfg.publicClient as never, hash: r.draw.tx });
-    expect(JSON.stringify(tagged)).toContain("celo_83a08bc8ccc2");
+    expect(JSON.stringify(tagged)).toContain("celo_cbd59e4499a6");
   });
 
   it("turns away an unsigned request", async () => {

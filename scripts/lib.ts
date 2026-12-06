@@ -7,7 +7,7 @@ import { celo, celoSepolia } from "viem/chains";
 export const NETWORK = (process.env.GOODFOR_NETWORK ?? "mainnet") as "mainnet" | "testnet";
 export const chain = NETWORK === "mainnet" ? celo : celoSepolia;
 export const rpcUrl = process.env.GOODFOR_RPC_URL ?? chain.rpcUrls.default.http[0]!;
-export const CODE = process.env.GOODFOR_ATTRIBUTION_CODE ?? "celo_83a08bc8ccc2";
+export const CODE = process.env.GOODFOR_ATTRIBUTION_CODE ?? "celo_cbd59e4499a6";
 
 export function need(k: string): string {
   const v = process.env[k];

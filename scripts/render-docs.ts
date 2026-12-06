@@ -40,7 +40,7 @@ if (dep.bureau) {
     `- Issuer operator (records draws): [\`${dep.operator}\`](${SCAN}/address/${dep.operator})`,
     dep.firstDrawTx ? `- A draw: [${dep.firstDrawTx}](${SCAN}/tx/${dep.firstDrawTx})` : "",
     dep.firstSettleTx ? `- A settlement over x402: [${dep.firstSettleTx}](${SCAN}/tx/${dep.firstSettleTx})` : "",
-    `- Every transaction Goodfor sends carries the ERC-8021 attribution code \`${dep.attributionCode ?? "celo_83a08bc8ccc2"}\`.`,
+    `- Every transaction Goodfor sends carries the ERC-8021 attribution code \`${dep.attributionCode ?? "celo_cbd59e4499a6"}\`.`,
   ]
     .filter(Boolean)
     .join("\n");
