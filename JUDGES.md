@@ -22,6 +22,7 @@ Open the live console: https://goodfor-credit.vercel.app/console
 - Float (pays sellers, receives statements): [`0x6be5A106c95cC6aDE8df0402D3aeC7Eb06Df3882`](https://celoscan.io/address/0x6be5A106c95cC6aDE8df0402D3aeC7Eb06Df3882)
 - Issuer operator (records draws): [`0xf990511b5728d33DbC316F363bF5D4a926E48585`](https://celoscan.io/address/0xf990511b5728d33DbC316F363bF5D4a926E48585)
 - A draw: [0xd0765cdd9c95efae8a0de86e8dd93fe232d10d294884b1a8f362af663eb1c773](https://celoscan.io/tx/0xd0765cdd9c95efae8a0de86e8dd93fe232d10d294884b1a8f362af663eb1c773)
+- A settlement over x402: [0x1a1e5cc75169d42a7f3207172b8dcc74891517bc09d9c56438a1559f03a7b0c6](https://celoscan.io/tx/0x1a1e5cc75169d42a7f3207172b8dcc74891517bc09d9c56438a1559f03a7b0c6)
 - Every transaction Goodfor sends carries the ERC-8021 attribution code `celo_cbd59e4499a6`.
 <!-- /gen -->
 
@@ -76,7 +77,7 @@ GOODFOR_AGENT_A_PK=… GOODFOR_AGENT_B_PK=… pnpm --filter @goodfor/scripts att
 <!-- /gen -->
 
 <!-- gen:reconcile -->
-**Reconciliation: RECONCILED** at block 84662794: 11 draws, 9 float payments, 0 without a draw, 0 settlements (0 confirmed by the token).
+**Reconciliation: RECONCILED** at block 84703498: 17 draws, 13 float payments, 0 without a draw, 2 settlements (2 confirmed by the token).
 <!-- /gen -->
 
 What each claim rests on: [CLAIMS.md](CLAIMS.md). Each track requirement and its evidence: [CHALLENGE_CHECKLIST.md](CHALLENGE_CHECKLIST.md).
