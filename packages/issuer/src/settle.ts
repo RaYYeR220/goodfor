@@ -5,6 +5,7 @@ import { getAddress, parseEventLogs, type Address, type Hex } from "viem";
 import { bureauAbi } from "./abi/bureau";
 import type { IssuerConfig } from "./config";
 import { readStanding, readStandingAfter, type LineView } from "./line";
+import { sweepUncollected } from "./sweep";
 
 export function statementTerms(cfg: IssuerConfig, line: LineView, resourceUrl: string): PaymentRequired {
   const amount = line.outstanding;
@@ -74,7 +75,12 @@ export async function settleStatement(
   paymentHeader: string | null,
   resourceUrl: string,
 ): Promise<SettleOutcome> {
-  const line = await readStanding(cfg, agent);
+  let line = await readStanding(cfg, agent);
+  if (line.nullifier !== "0" && !paymentHeader) {
+    // Quote phase: drop purchases the sellers never collected before naming the amount owed.
+    const voided = await sweepUncollected(cfg, BigInt(line.nullifier)).catch(() => []);
+    if (voided.length) line = await readStanding(cfg, agent);
+  }
   if (line.nullifier === "0") {
     return { ok: false, status: 404, code: "no_line", message: "this agent has no line (not human-backed)" };
   }

@@ -29,6 +29,10 @@ Every public statement about Goodfor, with how you can check it.
 - The float's signing key is not on-chain enforced. The bureau records and limits every draw before the payment is released, and `verify:onchain` checks every float payment against a draw afterwards.
 - No yield, no token, no lending to anyone without a Self Agent ID.
 
+## A mistake we found on mainnet
+
+The first live statement ($0.282454, settled 6 Dec over x402) billed two draws whose sellers never collected the payment: the replay test in the attack scoreboard records a draw and then never uses the payment. They had not been voided before the statement was quoted, so the person overpaid $0.0072. Since then the statement quote voids every expired, uncollected draw first (`packages/issuer/src/sweep.ts`), and `verify:onchain` reports uncollected draws separately.
+
 ## What is real and what is simulated
 
 | Part | Status |

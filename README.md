@@ -134,6 +134,7 @@ Environment for the web app: see `apps/web/.env.example`.
 - **A seller wallet that is not a registered agent can't be tied to a person.** Goodfor refuses sellers that are agents of the buyer's own person; an anonymous wallet the same person controls is not detectable. The per-purchase cap and the line bound that exposure.
 - **The issuer key signs payments.** The bureau records and limits every draw before the payment is released, and `verify:onchain` checks that every float payment matches a draw, but a stolen issuer key could sign outside the bureau. The float holds only a small working balance.
 - **Statement payments are applied by the issuer**, which sold the statement over x402 and saw the facilitator settle it. The bureau still checks the token's EIP-3009 state and the payer's signature, but a used nonce alone cannot prove which authorization executed, so payers cannot apply payments themselves.
+- **One overbilled statement, found on mainnet.** The first live statement ($0.282454, 6 Dec) included two purchases whose sellers never collected the payment (both from the replay test in the attack scoreboard), because they had not been voided yet. The person overpaid $0.0072. The statement quote now voids every expired, uncollected draw before it names the amount (`packages/issuer/src/sweep.ts`).
 - **Settlement in USD₮ or USDC only**, on Celo mainnet.
 - **If the float address ever carried code** (for example an EIP-7702 delegation), USD₮ would check its signatures through ERC-1271 and payments would fail. The float is a plain key.
 

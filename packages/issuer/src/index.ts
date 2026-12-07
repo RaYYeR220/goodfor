@@ -11,4 +11,5 @@ export * from "./freeze";
 export * from "./activity";
 export * from "./seller";
 export * from "./passport";
+export * from "./sweep";
 export { bureauAbi } from "./abi/bureau";
