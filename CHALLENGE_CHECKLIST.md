@@ -10,7 +10,7 @@
 | A verified agent paying and an unverified agent turned away | live console scenarios "Buy a browser session" and "Agent with nobody behind it"; scoreboard A1–A4 |
 | Two agents of the same person share one limit | live console "Second agent, same person"; `test_siblingSharesOutstanding`; demo agents in JUDGES §3 share one nullifier |
 | ERC-8004 identity | <!-- gen:erc8004 -->Goodfor issuer: ERC-8004 #10284 ([registration](https://celoscan.io/tx/0x4ee8ecac009cd13dcbae50ea8b8dab8d8f9f567482d18cb4337592a2deef6b55)); demo agents carry Self Agent IDs (ERC-8004 registry)<!-- /gen --> |
-| Public X post tagging @selfxyz and @Celo | _(link added at submission)_ |
+| Public X post tagging @selfxyz and @Celo | https://x.com/BazydloMis57623/status/2129735144051273867 (demo clip + repo link) |
 
 ## Agent Vault: Online & Onchain Checkouts
 
@@ -21,4 +21,4 @@
 | A spending rule in Agent Vault, and what happens when the agent hits it | the runner pays from the Vault wallet inside the agent card's limits; on `limit_reached` it stops and reports instead of paying another way (`payFromVault()` in `agents/runner/src/index.ts`) |
 | The agent never sees the card number or password | the run report shows only mock tokens (`av_login_huggingface_password_…`) and screenshot redaction `blackout` after the fill |
 | ERC-8004 identity | Goodfor issuer #10284 on the canonical registry; the runner's agent is Self Agent ID #276 |
-| Public X post | _(link added at submission)_ |
+| Public X post | https://x.com/BazydloMis57623/status/2129735144051273867 (demo clip + repo link) |

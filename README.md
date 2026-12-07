@@ -7,7 +7,8 @@ An agent that buys things today has to hold money: a hot wallet with a balance t
 **One person gets one line, no matter how many agents they run.** On Celo today, 228 human-backed agents in the Self registry belong to 107 people. Credit per wallet would open 228 lines; Goodfor opens 107.
 
 - **Live:** https://goodfor-credit.vercel.app
-- **Judge console** (no wallet, no keys, no funds): https://goodfor-credit.vercel.app/console
+- **Live console** (no wallet, no keys, no funds): https://goodfor-credit.vercel.app/console
+- **Demo video (2:38):** https://youtu.be/dd8PAUFHv7E
 - **Proof page:** https://goodfor-credit.vercel.app/proof · reviewer path: [JUDGES.md](JUDGES.md) · every claim and its evidence: [CLAIMS.md](CLAIMS.md)
 
 <!-- gen:headline -->
