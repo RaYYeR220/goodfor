@@ -113,10 +113,19 @@ export async function authorize(cfg: IssuerConfig, req: HttpLikeRequest): Promis
   }
   let tx: Hex;
   try {
+    // standing() reads the Celo Agent Visa inside try/catch; keep headroom over a bare estimate.
+    const estimate = await cfg.publicClient.estimateContractGas({
+      address: cfg.bureau,
+      abi: bureauAbi,
+      functionName: "draw",
+      args,
+      account: cfg.operator,
+    });
     tx = await cfg.operatorClient.writeContract({
       address: cfg.bureau,
       abi: bureauAbi,
       functionName: "draw",
+      gas: estimate + 150_000n,
       args,
       chain: cfg.chain,
       account: cfg.operator,

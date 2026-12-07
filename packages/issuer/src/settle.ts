@@ -123,10 +123,30 @@ export async function settleStatement(
   };
   // Wait until the token shows the authorization as used, then apply it to the line.
   await cfg.publicClient.waitForTransactionReceipt({ hash: s.transaction as Hex, timeout: 30_000 });
+  const settleArgs = [
+      BigInt(line.nullifier),
+      asset,
+      getAddress(p.authorization.from),
+      BigInt(p.authorization.value),
+      BigInt(p.authorization.validAfter),
+      BigInt(p.authorization.validBefore),
+      p.authorization.nonce,
+      p.signature,
+    ] as const;
+  // settle() writes reputation inside try/catch; a bare estimate can leave that inner call
+  // short of gas (it is caught, so the estimate still "succeeds"). Give it headroom.
+  const estimate = await cfg.publicClient.estimateContractGas({
+    address: cfg.bureau,
+    abi: bureauAbi,
+    functionName: "settle",
+    args: settleArgs,
+    account: cfg.operator,
+  });
   const bureauTx = await cfg.operatorClient.writeContract({
     address: cfg.bureau,
     abi: bureauAbi,
     functionName: "settle",
+    gas: estimate + 400_000n,
     args: [
       BigInt(line.nullifier),
       asset,
