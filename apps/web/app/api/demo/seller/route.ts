@@ -5,7 +5,7 @@ import { json } from "@/lib/http";
 export const runtime = "nodejs";
 
 /**
- * A tiny x402 seller used by the judge console's "same-person seller" scenario. Its payTo is the
+ * A tiny x402 seller used by the live console's "same-person seller" scenario. Its payTo is the
  * wallet of another agent registered by the same person (GOODFOR_DEMO_SELFDEAL_PAYTO), so the
  * bureau must refuse to pay it on that person's credit.
  */

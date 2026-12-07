@@ -111,7 +111,7 @@ await gf.freeze();    // any agent of the person freezes the whole line
 | `packages/issuer` | the issuer: Self verification, x402 term parsing, float signing, bureau calls, statements from logs, x402 settlement |
 | `packages/agent` | `@goodfor/agent`: fetch on credit, line, statement, settle, freeze |
 | `packages/mcp` | MCP server over the SDK |
-| `apps/web` | issuer API, landing, your line, judge console, proof page (Next.js on Vercel) |
+| `apps/web` | issuer API, landing, your line, live console, proof page (Next.js on Vercel) |
 | `scripts/` | deploy, ERC-8004 registration, Self Agent ID registration, `verify:onchain`, attack scoreboard |
 
 ## Run it

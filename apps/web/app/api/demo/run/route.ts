@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const maxDuration = 120;
 
 /**
- * Judge console. Each scenario runs a real agent against the live issuer on Celo mainnet. The demo
+ * Live console. Each scenario runs a real agent against the live issuer on Celo mainnet. The demo
  * agents' Self keys stay on the server; a visitor needs no wallet, key or funds.
  */
 type Scenario = "unverified" | "buy" | "sibling" | "selfdeal" | "line" | "fill" | "settle" | "freeze" | "unfreeze";

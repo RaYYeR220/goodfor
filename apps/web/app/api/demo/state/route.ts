@@ -6,7 +6,7 @@ import { json } from "@/lib/http";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-/** Everything the judge console shows: both demo agents' view of the shared line, and recent activity. */
+/** Everything the live console shows: both demo agents' view of the shared line, and recent activity. */
 export async function GET() {
   const cfg = issuer();
   const keys = [process.env.GOODFOR_AGENT_A_PK, process.env.GOODFOR_AGENT_B_PK].filter(Boolean) as `0x${string}`[];

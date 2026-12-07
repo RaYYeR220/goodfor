@@ -5,7 +5,7 @@ export const runtime = "nodejs";
 export const maxDuration = 120;
 
 /**
- * Demo stall: an ordinary x402 seller at $0.05 whose wallet is Goodfor's own demo wallet. The judge
+ * Demo stall: an ordinary x402 seller at $0.05 whose wallet is Goodfor's own demo wallet. The live
  * console uses it to bring a line to its edge in a few clicks; real purchases go to buy (usebuy.ai).
  */
 async function handle(req: Request) {
