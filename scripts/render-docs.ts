@@ -41,7 +41,7 @@ if (dep.bureau) {
     dep.firstDrawTx ? `- A draw: [${dep.firstDrawTx}](${SCAN}/tx/${dep.firstDrawTx})` : "",
     dep.firstSettleTx ? `- A statement paid over x402 and applied on the bureau: [${dep.firstSettleTx}](${SCAN}/tx/${dep.firstSettleTx}) (the payer is Goodfor's demo wallet; see CLAIMS.md)` : "",
     dep.reputationFeedbackSettleTx ? `- A settlement that wrote "paid-on-time" to the agent's ERC-8004 reputation in Self's registry: [${dep.reputationFeedbackSettleTx}](${SCAN}/tx/${dep.reputationFeedbackSettleTx})` : "",
-    `- Every transaction Goodfor sends carries the ERC-8021 attribution code \`${dep.attributionCode ?? "celo_cbd59e4499a6"}\`.`,
+    `- Every transaction the issuer sends (draws, voids, settlements, freezes, the ERC-8004 registration) carries the ERC-8021 attribution code \`${dep.attributionCode}\`; the contract deployment does not.`,
   ]
     .filter(Boolean)
     .join("\n");

@@ -84,7 +84,7 @@ await gf.freeze();    // any agent of the person freezes the whole line
 - A draw: [0xd0765cdd9c95efae8a0de86e8dd93fe232d10d294884b1a8f362af663eb1c773](https://celoscan.io/tx/0xd0765cdd9c95efae8a0de86e8dd93fe232d10d294884b1a8f362af663eb1c773)
 - A statement paid over x402 and applied on the bureau: [0x1a1e5cc75169d42a7f3207172b8dcc74891517bc09d9c56438a1559f03a7b0c6](https://celoscan.io/tx/0x1a1e5cc75169d42a7f3207172b8dcc74891517bc09d9c56438a1559f03a7b0c6) (the payer is Goodfor's demo wallet; see CLAIMS.md)
 - A settlement that wrote "paid-on-time" to the agent's ERC-8004 reputation in Self's registry: [0xcd9dc9b93c6b5698624141e2a4a95906f6c54644429799751e3b4565242f01d7](https://celoscan.io/tx/0xcd9dc9b93c6b5698624141e2a4a95906f6c54644429799751e3b4565242f01d7)
-- Every transaction Goodfor sends carries the ERC-8021 attribution code `celo_cbd59e4499a6`.
+- Every transaction the issuer sends (draws, voids, settlements, freezes, the ERC-8004 registration) carries the ERC-8021 attribution code `celo_cbd59e4499a6`; the contract deployment does not.
 
 **9/9 attacks refused with the expected code; control purchase paid** (2026-12-06 13:29 UTC).
 
